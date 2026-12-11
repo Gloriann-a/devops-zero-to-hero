@@ -1,0 +1,53 @@
+cat << 'EOF' > 01-linux/day-01-fundamentals.md
+# Day 1: Linux Fundamentals, Environment Setup & Package Management
+
+## 1. Core Concepts
+* **Operating System & Linux Kernel:** The OS bridges user applications and physical hardware. The **Linux kernel** is the core engine handling process scheduling, memory allocation, disk/filesystem I/O, and network management.
+* **Linux Distributions (Distros):** Ubuntu, Debian, Fedora, and Red Hat all share the same core Linux kernel, differing in their bundled utilities, default configurations, and package managers.
+* **Why Linux Dominates Production:** Zero licensing costs, open-source community security auditing, stability, and lightweight performance on servers and containers.
+
+## 2. Lab Environment Setup (Local WSL + GitHub Codespaces)
+```bash
+cd ~
+git clone [https://github.com/Gloriann-a/devops-zero-to-hero.git](https://github.com/Gloriann-a/devops-zero-to-hero.git)
+cd devops-zero-to-hero
+sudo apt update && sudo apt install gh -y
+gh auth login
+
+sudo apt update               # Refresh the local index of available packages
+apt search <keyword>          # Search repositories for a package
+sudo apt install <package> -y # Install a package
+
+
+cat << 'EOF' > 01-linux/day-02-folder-structure.md
+# Day 2: Linux `PATH` & Filesystem Hierarchy
+
+## 1. How Linux Finds Commands (`$PATH`)
+When you type a command like `ls` or `python3`, Linux searches through a colon-separated list of directories stored in `$PATH`.
+
+
+2. Essential Linux Directory Structure (/)
+/: Root directory (top of the filesystem)
+
+/bin & /usr/bin: User command binaries (ls, cp, bash)
+
+/sbin & /usr/sbin: System admin binaries (reboot, iptables)
+
+/etc: System-wide configuration files
+
+/var/log: System and application logs
+
+/proc: Live kernel and hardware virtual files (cpuinfo, meminfo)
+
+/tmp: Temporary files
+
+/home & /root: User and superuser home directories
+
+
+3. Lab Commands Practiced
+
+uname -
+cat /etc/os-release
+ls -la /
+ls -ltr /var/log
+cat /proc/cpuinfo | head -n 10
